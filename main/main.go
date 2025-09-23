@@ -14,7 +14,7 @@ import (
 
 func main() {
 	config.Init()
-	defer stop()
+	//defer stop()
 	routers.Routers()
 
 	signalChan := make(chan os.Signal, 1)
@@ -27,7 +27,7 @@ func main() {
 	time.Sleep(time.Second * 2)
 }
 
-//close mysql/redis/mqtt resources...
+// close mysql/redis/mqtt resources...
 func stop() {
 	database.Stop()
 }

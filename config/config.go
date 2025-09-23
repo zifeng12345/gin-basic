@@ -9,11 +9,14 @@ type Config struct {
 	Mysql  *mysql  `json:"mysql"`
 	Server *server `json:"server"`
 	Redis  *redis  `json:"redis"`
+	Wx     *wx     `json:"wx"`
 }
 
 type IConfig interface {
 	GetMysqlConf() string
 	GetRedisConf() *redis
+	GetWxConf() *wx
+	GetServerConf() *server
 }
 
 type mysql struct {
@@ -30,6 +33,7 @@ type server struct {
 	Env       string `json:"env"`
 	LogFile   string `json:"logFile"`
 	LogRotate int    `json:"logRotate"`
+	Port      string `json:"port"`
 }
 
 type redis struct {
@@ -37,6 +41,12 @@ type redis struct {
 	Port   int    `json:"port"`
 	Passwd string `json:"passwd"`
 	DB     int    `json:"db"`
+}
+
+type wx struct {
+	AgentId string `json:"agentId"`
+	Corpid  string `json:"corpid"`
+	Secret  string `json:"secret"`
 }
 
 var conf *Config
@@ -57,4 +67,12 @@ func (c *Config) GetMysqlConf() string {
 
 func (c *Config) GetRedisConf() *redis {
 	return conf.Redis
+}
+
+func (c *Config) GetWxConf() *wx {
+	return conf.Wx
+}
+
+func (c *Config) GetServerConf() *server {
+	return conf.Server
 }

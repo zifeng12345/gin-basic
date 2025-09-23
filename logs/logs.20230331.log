@@ -1,6 +1,0 @@
-0331 170209.834 [INFO] [fn:config.logInit] Service start! NR 
-
-0331 173356.618 [INFO] [fn:config.logInit] Service start! NR 
-
-0331 173356.619 [ERRO] [fn:redis.Init] Main redis conect success
-

@@ -1,0 +1,24 @@
+[mysql]
+host = "localhost"
+port = 3306
+user = "team"
+passwd = "team"
+db = "gin"
+timeout = "10s"
+
+[server]
+port = "18888"
+env = "development"
+logFile = "../logs/logs"
+logRotate = 7
+
+[redis]
+host = "localhost"
+port = 6379
+passwd = ""
+db = 1
+
+[wx]
+agentId = "1000012"
+secret = "SrDR0r3FS-aS-K8ua3ER7Zbm03h7J2dpdUq3Z7KnLyk"
+corpid = "ww9b47362f46a7efe2"
