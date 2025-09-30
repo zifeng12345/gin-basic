@@ -22,9 +22,9 @@ func GetWxService() *WxService {
 //https://qyapi.weixin.qq.com/cgi-bin/ticket/get?access_token=ACCESS_TOKEN&type=agent_config
 
 const (
-	GetTokenUrl            = "59.46.46.75:81/cgi-bin/gettoken"
-	GetTicketUrl           = "59.46.46.75:81/cgi-bin/get_jsapi_ticket"
-	GetEnterpriseTicketUrl = "59.46.46.75:81/cgi-bin/ticket/get"
+	GetTokenUrl            = "http://59.46.46.75:81/cgi-bin/gettoken"
+	GetTicketUrl           = "http://59.46.46.75:81/cgi-bin/get_jsapi_ticket"
+	GetEnterpriseTicketUrl = "http://59.46.46.75:81/cgi-bin/ticket/get"
 	Noncestr               = "dashoohuachuang"
 )
 
@@ -92,13 +92,18 @@ func (w *WxService) GetToken() (string, error) {
 
 func (w *WxService) GetTicket(token, ticketType string) (string, error) {
 	fmt.Println("getTicket")
+	fmt.Println("token:", token, " ticketType:", ticketType)
 
-	api := ""
-	if ticketType == "config" || ticketType == "" {
-		api = fmt.Sprintf("%s?access_token=%s", GetTicketUrl, url.QueryEscape(token))
-	} else {
-		api = fmt.Sprintf("%s?access_token=%s&type=agent_config", GetEnterpriseTicketUrl, url.QueryEscape(token))
-	}
+	/*
+		api := ""
+		if ticketType == "config" || ticketType == "" {
+			api = fmt.Sprintf("%s?access_token=%s", GetTicketUrl, url.QueryEscape(token))
+		} else {
+			api = fmt.Sprintf("%s?access_token=%s&type=agent_config", GetEnterpriseTicketUrl, url.QueryEscape(token))
+		}
+	*/
+
+	api := fmt.Sprintf("%s?access_token=%s", GetTicketUrl, url.QueryEscape(token))
 
 	fmt.Println("GetTicket - api:", api)
 
